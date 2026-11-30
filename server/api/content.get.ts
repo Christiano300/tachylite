@@ -33,6 +33,13 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, message: "File not found" });
   }
   const markdown = (await accessStore.getItem(mountEntries[path].r2Path)) as string;
+  if (Object.hasOwn(query, "raw")) {
+    return {
+      path,
+      markdown,
+      html: "",
+    };
+  }
   const html = await renderMarkdownToHtml(markdown, mountEntries[path].displayName);
 
   return {
