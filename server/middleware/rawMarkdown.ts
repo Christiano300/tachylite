@@ -10,7 +10,7 @@ export default defineEventHandler(async (event) => {
   const accept = getRequestHeader(event, "accept") ?? "";
 
   const wantsRaw = "raw" in query;
-  const wantsMd = /text\/markdown/i.test(accept); // explicit only, not */*
+  const wantsMd = /text\/(markdown|plain)/i.test(accept); // explicit only, not */*
 
   // Tell caches the response depends on Accept (covers the HTML path too)
   appendResponseHeader(event, "Vary", "Accept");
@@ -44,7 +44,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: "Not found" });
   }
 
-  setResponseHeader(event, "Content-Type", "text/markdown; charset=utf-8");
+  setResponseHeader(event, "Content-Type", "text/plain; charset=utf-8");
   setResponseHeader(event, "Cache-Control", "public, max-age=300");
   const url = getRequestURL(event);
   return (
