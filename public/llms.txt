@@ -1,7 +1,7 @@
 # Tachylite: a collection of rendered Obsidian notes, information for agents
 
 API endpoints:
-+ `/api/publicMounts` - list of mounts
++ `https://tachylite.patzl.dev/api/publicMounts` - list of mounts
 + `/api/mounts/:mount` - info about a specific mount
 + `/api/toc/:mount` - table of contents for a specific mount
-+ `/api/content?path=...&mount=...&raw` - content for a specific page **IMPORTANT**: usage without the `?raw` query parameter will return rendered HTML, making LaTeX unreadable for agents. Use `raw` to get the raw Markdown version of the page.
++ `/md/:mount/:path?raw` - content for a specific page **IMPORTANT**: usage without the `?raw` query parameter will return rendered HTML, making LaTeX unreadable for agents. Use `raw` to get the raw Markdown version of the page.

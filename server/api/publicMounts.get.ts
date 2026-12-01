@@ -1,7 +1,7 @@
 import { MountConfig, MOUNTS_CONFIG_KEY, PublicMount } from "../../shared/types";
 
 export default eventHandler({
-  handler: async () => {
+  handler: async (event) => {
     const storage = useStorage("persist");
     const mounts = (await storage.getItem(MOUNTS_CONFIG_KEY)) as MountConfig | null;
     if (!mounts) return [];
@@ -11,6 +11,7 @@ export default eventHandler({
       if (config.hidden) continue;
       publicMounts.push({
         id: id,
+        url: new URL("/api/mount/" + id, getRequestURL(event)).href,
         displayName: config.displayName,
         description: config.description,
         hasPassword: config.password !== null && config.password !== undefined,
