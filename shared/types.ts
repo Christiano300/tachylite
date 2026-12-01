@@ -14,6 +14,7 @@ export type MountConfig = {
 export type PublicMount = {
   id: string;
   url?: string;
+  tocUrl?: string;
   displayName: string;
   description?: string;
   hasPassword: boolean;

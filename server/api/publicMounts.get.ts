@@ -12,6 +12,7 @@ export default eventHandler({
       publicMounts.push({
         id: id,
         url: new URL("/api/mount/" + id, getRequestURL(event)).href,
+        tocUrl: new URL("/api/toc/" + id, getRequestURL(event)).href,
         displayName: config.displayName,
         description: config.description,
         hasPassword: config.password !== null && config.password !== undefined,
