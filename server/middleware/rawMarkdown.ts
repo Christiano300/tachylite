@@ -48,7 +48,7 @@ export default defineEventHandler(async (event) => {
   setResponseHeader(event, "Cache-Control", "public, max-age=300");
   const url = getRequestURL(event);
   return (
-    `> Raw Markdown source of ${url}. Other notes: ${new URL("/api/toc/" + mountId, url)}. Info for agents: ${new URL("/llms.txt", url)}` +
+    `> Raw Markdown source of ${url}. Other notes: ${new URL("/api/toc/" + mountId, url)}. Info for agents: ${new URL("/llms.txt", url)}\n\n` +
     markdown
   ); // returning a value ends the request here
 });
