@@ -108,8 +108,7 @@ function getPathSegments(
 }
 
 function copyAgentUrl() {
-  const url = new URL(route.fullPath, window.location.origin);
-  url.searchParams.set("raw", "");
+  const url = new URL(route.fullPath.replace(/^\/md\//, "/raw/"), window.location.origin);
   navigator.clipboard.writeText(url.toString());
   useToast().add({
     title: "Agent URL copied to clipboard",

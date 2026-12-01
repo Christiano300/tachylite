@@ -22,14 +22,14 @@ useHead({
   link: [
     {
       rel: "alternate",
-      href: `/api/content?path=${encodeURIComponent(page as string)}&mount=${route.params.mount}&raw`,
+      href: `/raw/${route.params.mount}/${page}`,
       type: "text/markdown",
     },
   ],
 });
 
 const linkHeader = useResponseHeader("Link");
-linkHeader.value = `</api/content?path=${encodeURIComponent(page as string)}&mount=${route.params.mount}&raw>; rel="alternate"; type="text/markdown"`;
+linkHeader.value = `</raw/${route.params.mount}/${page}>; rel="alternate"; type="text/markdown"`;
 </script>
 
 <style>

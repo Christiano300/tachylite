@@ -10,7 +10,12 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeStringify from "rehype-stringify";
 import rehypePrism from "rehype-prism-plus";
 import rehypeMathJax from "rehype-mathjax/svg";
-import { LAST_FETCH_KEY, MountedFile, MOUNTS_ENTRY_KEY_PREFIX, pathToUrl } from "../../shared/types";
+import {
+  LAST_FETCH_KEY,
+  MountedFile,
+  MOUNTS_ENTRY_KEY_PREFIX,
+  pathToUrl,
+} from "../../shared/types";
 import { Heading, Link, type Root } from "mdast";
 import { visit } from "unist-util-visit";
 import { mountAuthDenied } from "../utils/auth";
