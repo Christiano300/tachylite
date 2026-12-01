@@ -8,6 +8,13 @@
     <template #default>
       <UBreadcrumb :items="breadcrumb"></UBreadcrumb>
     </template>
+    <template #right>
+      <div class="flex gap-2">
+        <UTooltip text="Copy agent URL" :delay-duration="0">
+          <UButton @click="copyAgentUrl" icon="i-lucide-bot" size="md" color="neutral" variant="ghost" />
+        </UTooltip>
+      </div>
+    </template>
     <template #body>
       <NavTree :items="items"></NavTree>
     </template>
@@ -98,6 +105,18 @@ function getPathSegments(
     }
     segments.pop();
   }
+}
+
+function copyAgentUrl() {
+  const url = new URL(route.fullPath, window.location.origin);
+  url.searchParams.set("raw", "");
+  navigator.clipboard.writeText(url.toString());
+  useToast().add({
+    title: "Agent URL copied to clipboard",
+    description: url.toString(),
+    duration: 2000,
+    color: "success",
+  });
 }
 </script>
 
