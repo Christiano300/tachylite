@@ -50,11 +50,23 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, statusMessage: "Not found" });
   }
 
-  setResponseHeader(event, "Content-Type", "text/plain; charset=utf-8");
+  setResponseHeader(event, "Content-Type", "text/html; charset=utf-8");
   setResponseHeader(event, "Cache-Control", "public, max-age=300");
   const url = getRequestURL(event);
-  return (
-    `> Raw Markdown source of ${url}. Other notes in this mount: ${new URL("/api/toc/" + mountId, url)}. Info for agents: ${new URL("/llms.txt", url)}\n\n` +
-    markdown
-  ); // returning a value ends the request here
+  return `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Raw version of ${mountEntries[filePath].displayName}</title>
+    </head>
+    <body>
+    <p>
+      <a href="${encodeURI(new URL("/llms.txt", url).toString())}">Agent infos</a> - <a href="${encodeURI(new URL("/api/toc/" + mountId, url).toString())}">Other notes in this mount</a>.
+    </p>
+        <pre>
+        ${markdown}
+        </pre>
+    </body>
+    </html>`; // returning a value ends the request here
 });

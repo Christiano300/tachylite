@@ -81,7 +81,7 @@ async function renderMarkdownToHtml(markdown: string, title: string): Promise<st
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, { behavior: "append" })
-    .use(rehypeMathJax)
+    .use(rehypeMathJax, { svg: {fontCache: "local"}})
     .use(rehypePrism, { ignoreMissing: true })
     .use(rehypeStringify)
     .process(markdown);
