@@ -1,3 +1,5 @@
+import { defineServerEntry } from "nitro";
+
 import { unified } from "unified";
 import remarkParse from "remark-parse";
 import remarkMath from "remark-math";
@@ -12,62 +14,40 @@ import rehypePrism from "rehype-prism-plus";
 import rehypeMathJax from "rehype-mathjax/svg";
 import {
   LAST_FETCH_KEY,
-  MountedFile,
-  MOUNTS_ENTRY_KEY_PREFIX,
   pathToUrl,
-} from "../../shared/types";
-import { Heading, Link, type Root } from "mdast";
+  renderRequestSchema,
+} from "../shared/types";
+import { type Heading, type Link, type Root } from "mdast";
 import { visit } from "unist-util-visit";
-import { mountAuthDenied } from "../utils/auth";
 
-export default defineEventHandler(async (event) => {
-  setTimeout(() => checkLastFetch());
-
-  const query = getQuery(event);
-  const path = decodeURIComponent(query.path as string).replace(/^\//, "");
-  const mountId = query.mount as string;
-  if (await mountAuthDenied(event, mountId)) return;
-  const store = useStorage("persist");
-  const accessStore = useStorage("access");
-  const mountEntries = (await store.getItem(MOUNTS_ENTRY_KEY_PREFIX + mountId)) as Record<
-    string,
-    MountedFile
-  >;
-
-  if (!mountEntries || !mountEntries[path]) {
-    throw createError({ statusCode: 404, message: "File not found" });
-  }
-  const markdown = (await accessStore.getItem(mountEntries[path].r2Path)) as string;
-  if (Object.hasOwn(query, "raw")) {
-    return {
-      path,
-      markdown,
-      html: "",
-    };
-  }
-  const html = await renderMarkdownToHtml(markdown, mountEntries[path].displayName);
-
-  return {
-    path,
-    html,
-  };
-});
-
-async function checkLastFetch() {
-  const store = useStorage("persist");
-  const lastFetch = (await store.hasItem(LAST_FETCH_KEY))
-    ? ((await store.getItem(LAST_FETCH_KEY)) as number)
-    : null;
-  const now = Date.now();
-  if (!lastFetch || now - lastFetch > 20 * 1000) {
-    store.setItem(LAST_FETCH_KEY, now);
-    try {
-      runTask("tl:fetchDav");
-    } catch (error) {
-      console.error("Error running fetchDav task:", error);
+export default defineServerEntry({
+  port: 3001,
+  
+  async fetch(request) {
+    const json = await request.json();
+    const parse = renderRequestSchema.safeParse(json);
+    if (!parse.success) {
+      return new Response(JSON.stringify({ error: parse.error }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
     }
+    const { markdown, title, secret } = parse.data;
+    if (process.env.SECRET && process.env.SECRET !== secret) {
+      console.error("Unauthorized request to render server with secret:", secret);
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+    const html = await renderMarkdownToHtml(markdown, title);
+
+    return new Response(JSON.stringify({  html }), {
+      status: 200,
+      headers: { "Content-Type": "application/json" },
+    });
   }
-}
+});
 
 async function renderMarkdownToHtml(markdown: string, title: string): Promise<string> {
   const file = await unified()
@@ -81,7 +61,7 @@ async function renderMarkdownToHtml(markdown: string, title: string): Promise<st
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, { behavior: "append" })
-    .use(rehypeMathJax, { svg: {fontCache: "local"}})
+    .use(rehypeMathJax, { svg: { fontCache: "local" } })
     .use(rehypePrism, { ignoreMissing: true })
     .use(rehypeStringify)
     .process(markdown);

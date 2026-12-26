@@ -31,6 +31,12 @@ export const mountConfigSchema = z.record(
   }),
 );
 
+export const renderRequestSchema = z.object({
+  markdown: z.string(),
+  title: z.string(),
+  secret: z.string()
+});
+
 export type MountedFile = {
   displayName: string;
   filePath: string;
