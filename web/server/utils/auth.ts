@@ -1,5 +1,5 @@
 import type { H3Event } from "h3";
-import { MASTER_AUTH_REALM, type MountConfig, MOUNTS_CONFIG_KEY } from "~~/shared/types";
+import { MASTER_AUTH_REALM, type MountConfig, MOUNTS_CONFIG_KEY } from "~~/../../shared/types";
 
 type Event = H3Event<globalThis.EventHandlerRequest>;
 

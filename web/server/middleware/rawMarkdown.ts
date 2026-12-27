@@ -1,4 +1,5 @@
-import { MountedFile, MOUNTS_ENTRY_KEY_PREFIX } from "~~/shared/types";
+import { type MountedFile, MOUNTS_ENTRY_KEY_PREFIX } from "~~/../../shared/types";
+import { mountAuthDenied } from "~~/server/utils/auth";
 
 /**
  * Serves the raw markdown with added info for agents if any of the following are met:

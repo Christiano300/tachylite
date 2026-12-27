@@ -1,5 +1,5 @@
 import { mountAuthDenied } from "~~/server/utils/auth";
-import { MountConfig, MOUNTS_CONFIG_KEY, PublicMount } from "~~/shared/types";
+import { type MountConfig, MOUNTS_CONFIG_KEY, type PublicMount } from "~~/../../shared/types";
 
 export default defineEventHandler(async (event): Promise<PublicMount | void> => {
   const mount = getRouterParam(event, "mount");

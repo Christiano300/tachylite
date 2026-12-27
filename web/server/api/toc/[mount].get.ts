@@ -1,5 +1,5 @@
 import { mountAuthDenied } from "~~/server/utils/auth";
-import { MOUNTS_TOC_KEY_PREFIX, TocTree } from "~~/shared/types";
+import { MOUNTS_TOC_KEY_PREFIX, type TocTree } from "~~/../../shared/types";
 
 export default defineEventHandler(async (event) => {
   const mount = getRouterParam(event, "mount");

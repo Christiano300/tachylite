@@ -1,4 +1,4 @@
-import { MountConfig, MOUNTS_CONFIG_KEY, PublicMount } from "../../shared/types";
+import { type MountConfig, MOUNTS_CONFIG_KEY, type PublicMount } from "~~/../../shared/types";
 
 export default eventHandler({
   handler: async (event) => {

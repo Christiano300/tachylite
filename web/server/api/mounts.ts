@@ -1,4 +1,4 @@
-import { mountConfigSchema, MOUNTS_CONFIG_KEY } from "../../shared/types";
+import { mountConfigSchema, MOUNTS_CONFIG_KEY } from "~~/../../shared/types";
 import { masterAuthDenied } from "../utils/auth";
 
 export default eventHandler({

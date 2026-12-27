@@ -1,13 +1,13 @@
 import {
-  MountConfig,
-  MountedFile,
+  type MountConfig,
+  type MountedFile,
   MOUNTS_CONFIG_KEY,
   MOUNTS_ENTRY_KEY_PREFIX,
   MOUNTS_TOC_KEY_PREFIX,
-  TocTree,
+  type TocTree,
   pathToUrl,
   LAST_FETCH_KEY,
-} from "~~/shared/types";
+} from "~~/../../shared/types";
 
 let fetchInProgress = false;
 
@@ -73,7 +73,7 @@ export default defineTask({
         writeToc(mountId, entries);
         store.setItem(`${MOUNTS_ENTRY_KEY_PREFIX}${mountId}`, JSON.stringify(entries));
       }
-      
+
       const now = Date.now();
       store.setItem(LAST_FETCH_KEY, now);
 
